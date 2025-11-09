@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin tức & Sự kiện - Trung tâm Ngoại ngữ</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">🎓 Ngoại ngữ Center</div>
+        <nav class="nav">
+            <a href="index.html">Trang chủ</a>
+            <a href="courses.html">Khóa học</a>
+            <a href="news.html" class="active">Tin tức</a>
+            <a href="contact.html">Liên hệ</a>
+        </nav>
+      <a href="login.html" class="btn-login">Đăng nhập</a>
+      <div class="menu-toggle"><i class="fa fa-bars"></i></div>
+    </div>
+  </header>
+
+  <!-- ===== PAGE TITLE ===== -->
+  <section class="page-title container">
+    <h1>Tin tức & Sự kiện</h1>
+    <p>Cập nhật các tin tức, chương trình học và sự kiện mới nhất tại trung tâm.</p>
+  </section>
+
+  <!-- ===== SEARCH BAR ===== -->
+  <section class="search-filter container">
+    <input type="text" id="newsSearch" placeholder="🔍 Tìm tin tức theo tiêu đề hoặc nội dung...">
+  </section>
+
+  <!-- ===== NEWS LIST ===== -->
+  <section class="news container" id="newsList">
+    <!-- Các thẻ tin tức sẽ được render bằng JS -->
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2025 Trung tâm Ngoại ngữ Center. All rights reserved.</p>
+      <div class="social">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== POPUP CHI TIẾT ===== -->
+  <div class="modal hidden" id="newsModal">
+    <div class="modal-content" id="newsModalContent">
+      <button class="close-btn" id="closeNewsModal"><i class="fa fa-times"></i></button>
+      <img id="modalImage" src="" alt="News image" style="width:100%;border-radius:8px;margin-bottom:10px;">
+      <h2 id="modalTitle"></h2>
+      <p class="modal-date" id="modalDate"></p>
+      <p id="modalBody"></p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

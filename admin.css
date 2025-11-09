@@ -1,0 +1,127 @@
+:root{
+  --blue:#0f62fe;
+  --yellow:#ffb400;
+  --bg:#f7fbff;
+  --muted:#64748b;
+  --text:#0f1724;
+}
+
+/* Reset & container */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, Roboto, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+.container{width:92%;max-width:1200px;margin:0 auto;padding:20px 0}
+
+/* Header */
+.admin-header{background:linear-gradient(90deg,var(--blue),#0751d6);color:#fff;position:sticky;top:0;z-index:50}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand .logo{font-weight:700;font-size:18px}
+.brand .subtitle{font-size:13px;opacity:0.9}
+.admin-actions{display:flex;align-items:center;gap:10px}
+.btn{background:var(--yellow);border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+.btn.small{padding:6px 10px;font-size:14px}
+.btn.danger{background:#ff4d4f;color:#fff}
+.admin-name{margin:0 6px;opacity:0.95}
+
+/* Layout */
+.admin-wrap{display:flex;gap:20px;padding:20px 0}
+.sidebar{width:230px;background:#fff;border-radius:10px;padding:12px;box-shadow:0 6px 18px rgba(12,38,93,0.06);height:calc(100vh - 120px);position:sticky;top:70px}
+.menu{list-style:none;margin:0;padding:0}
+.menu-item{padding:12px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600}
+.menu-item i{width:20px;text-align:center;color:var(--blue)}
+.menu-item:hover{background:rgba(15,98,254,0.06)}
+.menu-item.active{background:linear-gradient(90deg, rgba(15,98,254,0.08), rgba(255,180,0,0.03));border-left:4px solid var(--blue)}
+
+/* Main */
+.main{flex:1;background:transparent}
+.view{background:#fff;padding:18px;border-radius:10px;box-shadow:0 6px 20px rgba(12,38,93,0.04);margin-bottom:20px}
+.view.hidden{display:none}
+.view-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.table-wrap{overflow:auto}
+
+/* Table */
+.table{width:100%;border-collapse:collapse}
+.table thead th{background:linear-gradient(90deg, #f3f6ff, #fff);text-align:left;padding:12px;border-bottom:1px solid #eef2ff}
+.table tbody td{padding:12px;border-bottom:1px solid #f1f5ff;vertical-align:middle}
+.table tbody tr:hover{background:rgba(15,98,254,0.03)}
+
+/* Cards grid for reports */
+.cards-grid{display:flex;gap:14px;margin:12px 0;flex-wrap:wrap}
+.card{flex:1;min-width:180px;background:linear-gradient(180deg,#ffffff,#fbfdff);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(12,38,93,0.04)}
+.card-title{color:var(--muted);font-weight:700;margin-bottom:8px}
+.card-number{font-size:28px;font-weight:800;color:var(--blue)}
+
+/* report lists */
+.report-section{margin-top:18px;padding:12px;background:#fff;border-radius:8px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(2,6,23,0.5);display:flex;align-items:center;justify-content:center;z-index:9999}
+.modal.hidden{display:none}
+.modal-content{background:#fff;border-radius:12px;padding:18px;width:94%;max-width:680px;position:relative;box-shadow:0 12px 30px rgba(2,6,23,0.12)}
+.close-btn{position:absolute;right:12px;top:10px;border:none;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+
+/* form elements */
+input[type="text"], input[type="email"], input[type="number"], textarea, select{
+  width:100%;padding:10px;border:1px solid #e6eefc;border-radius:8px;margin-top:6px;font-size:15px;
+}
+textarea{resize:vertical}
+
+/* small helpers */
+.muted{color:var(--muted);margin-top:12px}
+.table .action-btn{padding:6px 8px;border-radius:6px;border:none;cursor:pointer;font-weight:600}
+.table .edit{background:linear-gradient(90deg,#fff,#f8fbff);color:var(--blue);border:1px solid rgba(15,98,254,0.12)}
+.table .delete{background:#fff; border:1px solid rgba(255,77,79,0.12); color:#ff4d4f}
+/* === FIX MÀU CHO PHẦN LỊCH HỌC === */
+#scheduleView .table thead th {
+  background: linear-gradient(90deg, #0f62fe, #2f80ed);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: none;
+}
+
+/* Dòng dữ liệu xen kẽ nền trắng và xanh nhạt */
+#scheduleView .table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+#scheduleView .table tbody tr:nth-child(even) {
+  background-color: #f2f6ff;
+}
+
+/* Màu chữ rõ hơn */
+#scheduleView .table td {
+  color: #1a1a1a;
+  text-align: center;
+}
+
+/* Hover sáng hơn một chút */
+#scheduleView .table tbody tr:hover {
+  background-color: rgba(15, 98, 254, 0.08);
+  transition: 0.2s ease;
+}
+
+/* Giữ nút "Thêm Lịch học" đồng màu chủ đạo */
+#scheduleView .btn {
+  background: var(--blue);
+  color: #fff;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+#scheduleView .btn:hover {
+  background: #004bb5;
+}
+
+
+/* responsive */
+@media (max-width:900px){
+  .admin-wrap{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static}
+  .admin-header .header-inner{flex-direction:column;gap:8px}
+  .cards-grid{flex-direction:column}
+}
