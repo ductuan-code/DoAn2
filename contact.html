@@ -1,104 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liên hệ - Trung tâm Ngoại ngữ</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Liên hệ — Trung tâm Ngoại ngữ</title>
+  <meta name="description" content="Liên hệ với Trung tâm Ngoại ngữ — thông tin, bản đồ, và form liên hệ nhanh." />
+  <link rel="stylesheet" href="site.css">
+  <link rel="icon" href="images/favicon.png" type="image/png">
 </head>
 <body>
-  <!-- ===== HEADER ===== -->
-  <header class="header">
+
+  <!-- Header -->
+  <header class="site-header">
     <div class="container header-inner">
-      <div class="logo">🎓 Ngoại ngữ Center</div>
-      <nav class="nav">
-        <a href="index.html">Trang chủ</a>
-        <a href="courses.html">Khóa học</a>
-        <a href="news.html">Tin tức</a>
-        <a href="#" class="active">Liên hệ</a>
+      <a class="brand" href="index.html">
+        <img src="images/logo-horizontal.png" alt="Logo" class="logo">
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="courses.html" class="nav-link">Khóa học</a></li>
+          <li><a href="news.html" class="nav-link">Tin tức</a></li>
+          <li><a href="about.html" class="nav-link">Giới thiệu</a></li>
+          <li><a href="contact.html" class="nav-link active">Liên hệ</a></li>
+        </ul>
       </nav>
-      <a href="login.html" class="btn-login">Đăng nhập</a>
-      <div class="menu-toggle"><i class="fa fa-bars"></i></div>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn-primary" href="register.html">Đăng ký</a>
+        <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false"></button>
+      </div>
     </div>
   </header>
 
-  <!-- ===== PAGE TITLE ===== -->
-  <section class="page-title container">
-    <h1>Liên hệ với chúng tôi</h1>
-    <p>Trung tâm Ngoại ngữ Center luôn sẵn sàng hỗ trợ và lắng nghe bạn.</p>
-  </section>
+  <!-- Hero -->
+  <section class="hero container" aria-labelledby="contact-hero">
+    <div class="hero-content">
+      <small class="eyebrow">Chúng tôi luôn lắng nghe</small>
+      <h1 id="contact-hero" class="hero-title">Liên hệ & Hỗ trợ</h1>
+      <p class="hero-sub">Gửi thắc mắc, yêu cầu tư vấn hoặc đặt lịch học thử — đội ngũ tư vấn sẽ phản hồi nhanh.</p>
 
-  <!-- ===== CONTACT INFO ===== -->
-  <section class="contact-info container">
-    <div class="info-item">
-      <i class="fa fa-location-dot"></i>
-      <div>
-        <h4>Địa chỉ</h4>
-        <p>123 Đường Học Tập, Quận 10, TP. Hà Nội</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#quick-contact">Gửi liên hệ</a>
+        <a class="btn btn-outline" href="register.html">Đăng ký học</a>
       </div>
     </div>
-    <div class="info-item">
-      <i class="fa fa-phone"></i>
-      <div>
-        <h4>Hotline</h4>
-        <p>0901 234 567</p>
-      </div>
-    </div>
-    <div class="info-item">
-      <i class="fa fa-envelope"></i>
-      <div>
-        <h4>Email</h4>
-        <p>contact@ngoaingucenter.vn</p>
-      </div>
-    </div>
-    <div class="info-item">
-      <i class="fa fa-clock"></i>
-      <div>
-        <h4>Giờ làm việc</h4>
-        <p>Thứ 2 - Thứ 7: 8h00 - 20h00</p>
-      </div>
+
+    <div class="hero-media">
+      <img data-src="images/hero-contact.jpg" alt="Liên hệ trung tâm" class="hero-img lazy">
     </div>
   </section>
 
-  <!-- ===== MAP ===== -->
-  <section class="map-section container">
-    <h2 class="section-title">Bản đồ trung tâm</h2>
-    <div class="map-wrapper">
-      <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.606321583857!2d105.819454915402!3d21.008436893882106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7e1a15b7c9%3A0x5e5a1dbf77744457!2zSG_DoG5nIFZp4buHdCwgxJDDrG5nIFRoxrDGoWkgVGjhu5UgVGjhu5UgUXXhu5FuLCBIw6AgTuG7mWkgTmFuZw!5e0!3m2!1svi!2s!4v1674124081723!5m2!1svi!2s"
-        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
-      </iframe>
-    </div>
-  </section>
+  <main class="container main-content">
 
-  <!-- ===== CONTACT FORM ===== -->
-  <section class="contact-form-section container">
-    <h2 class="section-title">Gửi liên hệ</h2>
-    <form id="contactForm" class="contact-form">
-      <input type="text" id="contactName" placeholder="Họ và tên *" required>
-      <input type="email" id="contactEmail" placeholder="Email *" required>
-      <input type="tel" id="contactPhone" placeholder="Số điện thoại">
-      <textarea id="contactMessage" rows="4" placeholder="Nội dung *" required></textarea>
-      <button type="submit" class="btn-main">Gửi liên hệ</button>
-    </form>
-  </section>
+    <!-- Contact blocks -->
+    <section class="section" aria-labelledby="contact-info">
+      <div class="section-head">
+        <h2 id="contact-info">Thông tin liên hệ</h2>
+        <p class="muted">Bạn có thể gọi, email, hoặc gửi tin nhắn qua form nhanh bên phải.</p>
+      </div>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:1rem;align-items:start;">
+
+        <!-- Left column: details + map -->
+        <div>
+          <div class="card" style="padding:1rem;margin-bottom:1rem;">
+            <h3 style="margin-top:0">Văn phòng chính</h3>
+            <p class="muted" style="margin:0 0 .6rem 0;">Số X, Phố Y, Quận Z, Thành phố</p>
+
+            <div style="display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:0.6rem;">
+              <div style="min-width:160px">
+                <strong>Hotline</strong>
+                <div class="muted">0123-456-789</div>
+              </div>
+              <div style="min-width:160px">
+                <strong>Email</strong>
+                <div class="muted">info@center.com</div>
+              </div>
+              <div style="min-width:160px">
+                <strong>Giờ làm việc</strong>
+                <div class="muted">T2–T7: 8:00 — 20:00</div>
+              </div>
+            </div>
+
+            <hr style="margin:12px 0;border:none;border-top:1px solid rgba(15,23,42,0.04)">
+
+            <h4>Hỗ trợ tuyển sinh & lộ trình</h4>
+            <p class="muted">Gặp tư vấn viên để xây lộ trình học phù hợp với mục tiêu của bạn — luyện thi, giao tiếp, hoặc học tiếng cho trẻ em.</p>
+            <a class="btn btn-outline" href="register.html">Đăng ký học thử</a>
+          </div>
+
+          <div class="card" style="padding:0;margin-bottom:1rem;overflow:hidden;border-radius:12px;">
+            <!-- Embedded map (replace src với link Google Map của trung tâm khi có) -->
+            <iframe
+              title="Bản đồ trung tâm"
+              src="https://www.google.com/maps?q=Hanoi&output=embed"
+              style="width:100%;height:320px;border:0;display:block;"
+              allowfullscreen=""
+              loading="lazy"></iframe>
+          </div>
+
+          <div class="card" style="padding:1rem;">
+            <h4>FAQ nhanh</h4>
+            <details style="margin-top:0.6rem;"><summary>Thời lượng mỗi khóa?</summary><p class="muted" style="margin-top:0.6rem">Thường 8–12 tuần tuỳ lộ trình.</p></details>
+            <details style="margin-top:0.6rem;"><summary>Có lớp online không?</summary><p class="muted" style="margin-top:0.6rem">Có, hỗ trợ livestream và ghi bài.</p></details>
+            <details style="margin-top:0.6rem;"><summary>Chính sách hoàn tiền?</summary><p class="muted" style="margin-top:0.6rem">Xem trang điều khoản — có chính sách học thử trước khi đóng phí.</p></details>
+          </div>
+        </div>
+
+        <!-- Right column: Quick contact form (site.js uses this id and field ids) -->
+        <aside>
+          <div class="card" id="quick-contact" style="padding:1rem;">
+            <h3 style="margin-top:0">Gửi yêu cầu — chúng tôi liên hệ</h3>
+            <p class="muted" style="margin:0 0 .8rem 0">Điền thông tin, chọn khóa quan tâm (không bắt buộc).</p>
+
+            <!-- KEEP: id="quickContactForm", qc_name, qc_phone, qc_email, qc_course, qc_clear -->
+            <form id="quickContactForm" novalidate>
+              <label for="qc_name" class="sr-only">Họ và tên</label>
+              <input id="qc_name" name="name" type="text" placeholder="Họ và tên" required style="width:100%;padding:0.7rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-bottom:0.6rem">
+
+              <label for="qc_phone" class="sr-only">Số điện thoại</label>
+              <input id="qc_phone" name="phone" type="tel" placeholder="Số điện thoại" required style="width:100%;padding:0.7rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-bottom:0.6rem">
+
+              <label for="qc_email" class="sr-only">Email</label>
+              <input id="qc_email" name="email" type="email" placeholder="Email (nếu có)" style="width:100%;padding:0.7rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-bottom:0.6rem">
+
+              <label for="qc_course" class="sr-only">Khóa quan tâm</label>
+              <select id="qc_course" name="course" style="width:100%;padding:0.7rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-bottom:0.8rem;">
+                <option value="">Chọn khóa (tùy chọn)</option>
+                <!-- site.js sẽ populate courses into this select -->
+              </select>
+
+              <label for="qc_note" class="sr-only">Nội dung</label>
+              <textarea id="qc_note" name="note" rows="4" placeholder="Mô tả ngắn về yêu cầu (ví dụ: muốn tập trung giao tiếp, thời gian rảnh...)" style="width:100%;padding:0.7rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-bottom:0.6rem"></textarea>
+
+              <div style="display:flex;gap:0.6rem;">
+                <button type="submit" class="btn btn-primary" style="flex:1">Gửi yêu cầu</button>
+                <button type="button" id="qc_clear" class="btn btn-ghost" style="flex:0 0 110px">Xóa</button>
+              </div>
+
+              <p class="muted" style="font-size:0.9rem;margin-top:0.6rem">Bằng việc gửi bạn đồng ý chúng tôi liên hệ theo thông tin trên.</p>
+            </form>
+          </div>
+
+          <div class="card" style="padding:1rem;margin-top:0.8rem;">
+            <h4 style="margin:0 0 .5rem 0">Kênh hỗ trợ</h4>
+            <ul style="padding-left:1rem;color:var(--muted);margin:0">
+              <li>Hotline: 0123-456-789</li>
+              <li>Email: info@center.com</li>
+              <li>Facebook: /trungtam</li>
+            </ul>
+            <a class="btn btn-outline" href="contact.html" style="margin-top:0.6rem;display:inline-block">Thông tin chi tiết</a>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2025 Trung tâm Ngoại ngữ Center. All rights reserved.</p>
-      <div class="social">
-        <a href="#"><i class="fab fa-facebook"></i></a>
-        <a href="#"><i class="fab fa-youtube"></i></a>
-        <a href="#"><i class="fab fa-tiktok"></i></a>
+      <div class="footer-about">
+        <img src="images/logo-footer.png" alt="Logo footer" class="logo-sm">
+        <p class="muted">Địa chỉ: Số X, Phố Y — Liên hệ: 0123-456-789</p>
       </div>
+
+      <div class="footer-links">
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="courses.html">Khóa học</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+        </ul>
+      </div>
+
+      
+    </div>
+
+    <div class="footer-bottom">
+      <div>© <span id="yearNow">2025</span> Trung tâm Ngoại ngữ</div>
     </div>
   </footer>
 
-  <!-- ===== BACK TO TOP ===== -->
-  <button id="backToTop" class="back-to-top"><i class="fa fa-arrow-up"></i></button>
-
-  <script src="main.js"></script>
+  <!-- Scripts (site.js trước ui.js) -->
+  <script src="site.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>

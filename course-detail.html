@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chi tiết khóa học — Trung tâm Ngoại ngữ</title>
+  <meta name="description" content="Chi tiết khóa học, lịch học, thông tin giảng viên và cách đăng ký." />
+  <link rel="stylesheet" href="site.css">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo-horizontal.png" alt="Logo" class="logo">
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="courses.html" class="nav-link">Khóa học</a></li>
+          <li><a href="news.html" class="nav-link">Tin tức</a></li>
+          <li><a href="about.html" class="nav-link">Giới thiệu</a></li>
+          <li><a href="contact.html" class="nav-link">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn-primary" href="register.html">Đăng ký</a>
+        <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Breadcrumb -->
+  <section class="hero container" aria-labelledby="course-hero-title">
+    <div class="hero-content">
+      <small class="eyebrow">Chi tiết khóa học</small>
+      <h1 id="course-hero-title" class="hero-title">Thông tin khóa học</h1>
+      <p class="hero-sub">Xem mô tả, lịch học, thông tin giảng viên và đăng ký.</p>
+    </div>
+
+    <div class="hero-media">
+      <img data-src="images/hero-course.jpg" alt="Khóa học" class="hero-img lazy">
+    </div>
+  </section>
+
+  <main class="container main-content" style="padding-bottom:2rem;">
+
+    <!-- Main layout: left content + right sidebar -->
+    <!-- IMPORTANT: Keep id="courseDetail" for site.js check -->
+    <div id="courseDetail" class="two-cols" style="gap:1.25rem;align-items:flex-start;">
+
+      <!-- LEFT: course main content -->
+      <article style="background:var(--card);border-radius:12px;padding:1rem;box-shadow:0 14px 30px rgba(2,6,23,0.06)">
+
+        <header style="display:flex;gap:1rem;align-items:flex-start;">
+          <div style="flex:1">
+            <!-- Title filled by site.js -->
+            <h2 id="courseTitle" style="margin-top:0">—</h2>
+            <div id="courseMeta" class="muted" style="margin-bottom:0.6rem;">&nbsp;</div>
+          </div>
+          <div style="min-width:160px;">
+            <img data-src="images/course-banner.jpg" alt="Course banner" class="card-img lazy" style="border-radius:8px;height:110px;object-fit:cover;">
+          </div>
+        </header>
+
+        <!-- description inserted by site.js -->
+        <section style="margin-top:0.8rem;">
+          <h3>Mô tả khóa học</h3>
+          <p id="courseDesc" class="muted">—</p>
+        </section>
+
+        <!-- syllabus / benefits (static placeholder but can be edited) -->
+        <section style="margin-top:1rem;">
+          <h3>Nội dung chính & lợi ích</h3>
+          <ul>
+            <li>Buổi học tương tác với giáo viên.</li>
+            <li>Bài tập thực hành & kiểm tra định kỳ.</li>
+            <li>Tài liệu học tập và bài tập về nhà.</li>
+          </ul>
+        </section>
+
+        <!-- Schedules populated by site.js into #courseSchedules -->
+        <section style="margin-top:1rem;">
+          <h3>Lịch học</h3>
+          <div id="courseSchedules" class="muted">
+            <!-- site.js sẽ render bảng lịch học vào đây (or hiển thị "Chưa có lịch học.") -->
+          </div>
+        </section>
+
+        <!-- CTA: register -->
+        <section style="margin-top:1.25rem;display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center;">
+          <a id="btnRegister" class="btn btn-primary" href="register.html">Đăng ký khóa học</a>
+          <a class="btn btn-outline" href="courses.html">Quay lại danh sách</a>
+          <a class="btn btn-ghost" href="contact.html">Liên hệ tư vấn</a>
+        </section>
+
+        <!-- Related / recommended courses -->
+        <section style="margin-top:1.6rem;">
+          <h3>Khóa học liên quan</h3>
+          <div class="featured-grid" style="margin-top:0.6rem;">
+            <article class="card">
+              <img data-src="images/related-1.jpg" alt="Related 1" class="card-img lazy" style="height:120px;object-fit:cover">
+              <div style="padding:0.8rem">
+                <h4 class="small">Tiếng Anh giao tiếp (B1)</h4>
+                <a class="btn btn-sm" href="course-detail.html?id=C2">Xem</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <img data-src="images/related-2.jpg" alt="Related 2" class="card-img lazy" style="height:120px;object-fit:cover">
+              <div style="padding:0.8rem">
+                <h4 class="small">Tiếng Anh nâng cao (B2)</h4>
+                <a class="btn btn-sm" href="course-detail.html?id=C4">Xem</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </article>
+
+      <!-- RIGHT: sidebar -->
+      <aside style="width:360px;min-width:240px;">
+
+        <div class="card" style="padding:1rem;margin-bottom:1rem;">
+          <h4 style="margin:0 0 .5rem 0">Thông tin nhanh</h4>
+          <div class="muted" style="margin-bottom:0.6rem;" id="courseQuickMeta">Level · Học phí · Thời lượng</div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap">
+            <a class="btn btn-primary" href="register.html">Đăng ký</a>
+            <a class="btn btn-ghost" href="contact.html">Gọi tư vấn</a>
+          </div>
+          <ul style="margin-top:0.8rem;padding-left:1rem;color:var(--muted)">
+            <li>Học thử 1 buổi miễn phí</li>
+            <li>Giáo viên giàu kinh nghiệm</li>
+            <li>Cam kết tiến bộ sau khóa</li>
+          </ul>
+        </div>
+
+        <div class="card" style="padding:1rem;margin-bottom:1rem;">
+          <h4 style="margin:0 0 .5rem 0">Giáo viên</h4>
+          <div style="display:flex;gap:0.6rem;align-items:center">
+            <img data-src="images/teacher-1.jpg" alt="Giáo viên" class="thumb lazy" width="64" height="64" style="border-radius:8px;object-fit:cover">
+            <div>
+              <div style="font-weight:700">Cô Hảo</div>
+              <div class="muted">Tiếng Anh</div>
+            </div>
+          </div>
+          <p class="muted" style="margin-top:0.8rem;font-size:.95rem">Giáo viên có chứng chỉ TESOL, nhiều kinh nghiệm đào tạo học viên từ cơ bản đến nâng cao.</p>
+        </div>
+
+        <div class="card" style="padding:0.75rem;">
+          <h4 style="margin:0 0 .5rem 0">Hỗ trợ</h4>
+          <p class="muted" style="margin:0 0 .6rem 0">Hotline: 0123-456-789</p>
+          <p class="muted" style="margin:0 0 .6rem 0">Email: info@center.com</p>
+          <a class="btn btn-outline" href="contact.html">Gửi câu hỏi</a>
+        </div>
+
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <img src="images/logo-footer.png" alt="Logo footer" class="logo-sm">
+        <p class="muted">Địa chỉ: Số X, Phố Y — Liên hệ: 0123-456-789</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="courses.html">Khóa học</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-gallery">
+        <h4>Hình ảnh</h4>
+        <div class="footer-thumbs" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:0.6rem;">
+          <img data-src="images/thumb-1.jpg" alt="" class="thumb lazy" width="72" height="56">
+          <img data-src="images/thumb-2.jpg" alt="" class="thumb lazy" width="72" height="56">
+          <img data-src="images/thumb-3.jpg" alt="" class="thumb lazy" width="72" height="56">
+          <img data-src="images/thumb-4.jpg" alt="" class="thumb lazy" width="72" height="56">
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© <span id="yearNow">2025</span> Trung tâm Ngoại ngữ</div>
+    </div>
+  </footer>
+
+  <!-- Scripts: site.js must be before ui.js -->
+  <script src="site.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

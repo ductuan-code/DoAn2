@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard giáo viên — Trung tâm Ngoại ngữ</title>
+  <meta name="description" content="Trang quản lý dành cho giáo viên — lịch dạy, lớp, và liên hệ." />
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="images/logo-horizontal.png" alt="Logo" class="logo"></a>
+
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="courses.html">Khóa học</a></li>
+        </ul>
+      </nav>
+
+      <div class="dash-actions" style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+        <button id="goHome" class="btn small">Trang chủ</button>
+        <button id="logoutBtn" class="btn danger">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" style="padding:1.25rem 0 3rem;">
+
+    <!-- Hero -->
+    <section class="card dash-hero" style="display:flex;align-items:center;gap:14px;padding:14px;">
+      <img data-src="images/teacher-avatar.jpg" alt="Avatar" class="avatar lazy" width="88" height="88" style="border-radius:12px;object-fit:cover;">
+      <div style="flex:1;">
+        <h2 id="teacherName">— <span class="badge">Giáo viên</span></h2>
+        <p class="muted" id="teacherSubject">Môn: —</p>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <a class="btn btn-primary" href="courses.html">Xem khóa dạy</a>
+          <a class="btn btn-outline" href="contact.html">Liên hệ</a>
+        </div>
+      </div>
+
+      <div style="min-width:120px;text-align:right;">
+        <div class="stat"><div class="stat-num" id="classesToday">—</div><div class="stat-label">Lớp hôm nay</div></div>
+        <div class="stat" style="margin-top:8px;"><div class="stat-num" id="upcoming">—</div><div class="stat-label">Sắp tới</div></div>
+      </div>
+    </section>
+
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:12px;align-items:start;">
+
+      <!-- Main: schedule + students list -->
+      <div>
+        <section class="card" style="padding:12px;margin-bottom:12px;">
+          <h3>Lịch dạy</h3>
+          <div id="teacherSchedule" style="margin-top:8px;">
+            <p class="muted">Không có lịch tuần này.</p>
+          </div>
+        </section>
+
+        <section class="card" style="padding:12px;">
+          <h3>Danh sách học viên lớp hiện tại</h3>
+          <div id="classStudents" style="margin-top:8px;">
+            <p class="muted">Không có học viên hiển thị.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar: quick actions -->
+      <aside>
+        <div class="card" style="padding:12px;margin-bottom:12px;">
+          <h4>Thông tin</h4>
+          <div id="teacherInfo" style="margin-top:8px;">
+            <p class="muted">Email: <span id="teacherEmail">—</span></p>
+            <p class="muted">Phone: <span id="teacherPhone">—</span></p>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;">
+            <a class="btn btn-outline" href="register.html">Đăng ký lớp</a>
+            <a class="btn btn-sm" href="contact.html">Gửi thông báo</a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <h4>Thông báo</h4>
+          <ul id="teacherNotifications" style="padding-left:1rem;margin-top:8px;color:var(--muted)"><li>Không có thông báo.</li></ul>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><div class="footer-about"><img src="images/logo-footer.png" alt="Logo" class="logo-sm"><p class="muted">Địa chỉ: Số X, Phố Y</p></div></div>
+    <div class="footer-bottom"><div>© <span id="yearNow">2025</span> Trung tâm Ngoại ngữ</div></div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="site.js"></script>
+  <script src="ui.js"></script>
+  <script src="teacher-dashboard.js"></script>
+</body>
+</html>

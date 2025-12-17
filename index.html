@@ -1,157 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trung tâm Ngoại ngữ - Trang chủ</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trung Tâm Ngoại Ngữ — Trang Chủ</title>
+  <meta name="description" content="Trung tâm ngoại ngữ - Khóa học, tin tức, đăng ký nhanh." />
+  <link rel="stylesheet" href="site.css">
+  <link rel="icon" href="images/favicon.png" type="image/png">
 </head>
 <body>
-  <!-- ===== HEADER ===== -->
-  <header class="header">
+
+  <!-- HEADER -->
+  <header class="site-header">
     <div class="container header-inner">
-      <div class="logo">🎓 Ngoại ngữ Center</div>
-      <nav class="nav">
-            <a href="index.html" class="active">Trang chủ</a>
-            <a href="courses.html">Khóa học</a>
-            <a href="news.html">Tin tức</a>
-            <a href="contact.html">Liên hệ</a>
-        </nav>
-      <a href="login.html" class="btn-login">Đăng nhập</a>
-      <div class="menu-toggle"><i class="fa fa-bars"></i></div>
+      <a class="brand" href="index.html">
+        <img src="images/logo-horizontal.png" alt="Logo" class="logo">
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active">Trang chủ</a></li>
+          <li><a href="courses.html" class="nav-link">Khóa học</a></li>
+          <li><a href="news.html" class="nav-link">Tin tức</a></li>
+          <li><a href="about.html" class="nav-link">Giới thiệu</a></li>
+          <li><a href="contact.html" class="nav-link">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn-primary" href="register.html">Đăng ký</a>
+        <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false"></button>
+      </div>
     </div>
   </header>
 
-  <!-- ===== BANNER ===== -->
-  <section class="banner">
-    <div class="banner-content">
-      <h1>Học Ngoại Ngữ Dễ Dàng – Tương Lai Rộng Mở</h1>
-      <p>Khám phá các khóa học được thiết kế cho mọi trình độ, từ cơ bản đến nâng cao!</p>
-      <a href="#" class="btn-main">Xem Khóa Học</a>
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="hero-content">
+      <small class="eyebrow">Học trực tiếp & online — linh hoạt cho mọi lứa tuổi</small>
+      <h1 class="hero-title">Tự tin giao tiếp — tiến gần cơ hội</h1>
+      <p class="hero-sub">Lộ trình cá nhân hóa, giáo viên bản ngữ, bài tập tương tác. Học thử miễn phí.</p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="courses.html">Xem khóa học</a>
+        <a class="btn btn-outline" href="#quick-register">Đăng ký nhanh</a>
+        <a class="btn btn-link" href="contact.html">Liên hệ tư vấn</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">12K+</div><div class="stat-label">Học viên</div></div>
+        <div class="stat"><div class="stat-num">95%</div><div class="stat-label">Hài lòng</div></div>
+        <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Giờ học/tuần</div></div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img data-src="images/hero-illustration.jpg" alt="Lớp học" class="hero-img lazy">
     </div>
   </section>
 
-  <!-- ===== GIỚI THIỆU ===== -->
-  <section class="about container">
-    <div class="about-content">
-      <div class="about-text">
-        <h2>Về Trung Tâm Chúng Tôi</h2>
-        <p>Trung tâm Ngoại ngữ Center tự hào là nơi mang đến các khóa học Anh, Nhật, Hàn, Trung chất lượng cao, 
-        giúp học viên tự tin giao tiếp và chinh phục các chứng chỉ quốc tế.</p>
-        <p>Đội ngũ giảng viên giàu kinh nghiệm, chương trình học linh hoạt và môi trường học tập thân thiện chính là điểm mạnh của chúng tôi.</p>
-        <a href="#" class="btn-main">Tìm hiểu thêm</a>
-      </div>
-      <div class="about-img">
-        <img src="https://images.unsplash.com/photo-1603570412212-2db31b74c802?auto=format&fit=crop&w=800&q=80" alt="About us">
-      </div>
-    </div>
-  </section>
+  <main class="container main-content">
 
-  <!-- ===== KHÓA HỌC NỔI BẬT ===== -->
-  <section class="courses">
-    <div class="container">
-      <h2 class="section-title">Khóa học nổi bật</h2>
-      <div class="course-list">
-        <div class="course-card">
-          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="">
-          <div class="course-info">
-            <h3>Tiếng Anh Giao Tiếp Cơ Bản</h3>
-            <p>Cấp độ: A1</p>
-            <p>Giá: 2.000.000đ</p>
-            <a href="#" class="btn-main small">Xem chi tiết</a>
-          </div>
-        </div>
-        <div class="course-card">
-          <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=800&q=80" alt="">
-          <div class="course-info">
-            <h3>Tiếng Anh Trung Cấp B1</h3>
-            <p>Cấp độ: B1</p>
-            <p>Giá: 3.500.000đ</p>
-            <a href="#" class="btn-main small">Xem chi tiết</a>
-          </div>
-        </div>
-        <div class="course-card">
-          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="">
-          <div class="course-info">
-            <h3>Tiếng Nhật N5</h3>
-            <p>Cấp độ: Sơ cấp</p>
-            <p>Giá: 2.800.000đ</p>
-            <a href="#" class="btn-main small">Xem chi tiết</a>
-          </div>
-        </div>
+    <!-- FEATURED COURSES -> site.js inject vào #featuredCourses -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="section-head">
+        <h2 id="featured-heading">Khóa học nổi bật</h2>
+        <p class="muted">Lựa chọn theo mục tiêu: giao tiếp, luyện thi, thiếu nhi, doanh nghiệp.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ===== TIN TỨC ===== -->
-  <section class="news">
-    <div class="container">
-      <h2 class="section-title">Tin tức mới nhất</h2>
-      <div class="news-list">
-        <div class="news-card">
-          <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=800&q=80" alt="">
-          <div class="news-info">
-            <h3>Workshop “Giao tiếp tiếng Anh tự tin”</h3>
-            <p>Tham gia miễn phí workshop cùng giáo viên bản ngữ vào ngày 12/11 tới!</p>
-            <a href="#">Đọc thêm</a>
-          </div>
-        </div>
-        <div class="news-card">
-          <img src="https://images.unsplash.com/photo-1515165562835-c2b8f1e33c5d?auto=format&fit=crop&w=800&q=80" alt="">
-          <div class="news-info">
-            <h3>Ưu đãi 20% cho khóa học mùa đông</h3>
-            <p>Đăng ký ngay hôm nay để nhận ưu đãi hấp dẫn trong tháng 11!</p>
-            <a href="#">Đọc thêm</a>
-          </div>
-        </div>
-        <div class="news-card">
-          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="">
-          <div class="news-info">
-            <h3>Khai giảng lớp tiếng Nhật N4</h3>
-            <p>Lớp tiếng Nhật N4 chính thức khai giảng vào ngày 5/12, nhanh tay đăng ký nhé!</p>
-            <a href="#">Đọc thêm</a>
-          </div>
-        </div>
+      <div id="featuredCourses" class="featured-grid" aria-live="polite">
+        <!-- site.js sẽ render nội dung ở đây -->
       </div>
-    </div>
-  </section>
 
-  <!-- ===== LIÊN HỆ NHANH ===== -->
-  <section class="contact">
-    <div class="container contact-grid">
-      <div class="contact-info">
-        <h2>Liên hệ với chúng tôi</h2>
-        <p><i class="fa fa-envelope"></i> Email: contact@ngoaingucenter.vn</p>
-        <p><i class="fa fa-phone"></i> Hotline: 0901 234 567</p>
-        <p><i class="fa fa-location-dot"></i> Địa chỉ: 123 Đường Học Tập, TP. Hà Nội</p>
+      <div class="center">
+        <a class="btn btn-outline" href="courses.html">Xem tất cả khóa học</a>
       </div>
-      <form class="contact-form">
-        <input type="text" placeholder="Họ và tên" required>
-        <input type="email" placeholder="Email" required>
-        <textarea rows="4" placeholder="Nội dung..."></textarea>
-        <button type="submit" class="btn-main">Gửi liên hệ</button>
-      </form>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
+    <!-- GALLERY -->
+    <section class="section" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Không gian & hoạt động</h2>
+      <div class="gallery-grid">
+        <img data-src="images/classroom-1.jpg" alt="Lớp" class="card-img lazy">
+        <img data-src="images/classroom-2.jpg" alt="Lớp" class="card-img lazy">
+        <img data-src="images/team-1.jpg" alt="Giáo viên" class="card-img lazy">
+        <img data-src="images/workshop-1.jpg" alt="Workshop" class="card-img lazy">
+        <img data-src="images/event-1.jpg" alt="Sự kiện" class="card-img lazy">
+        <img data-src="images/library-1.jpg" alt="Thư viện" class="card-img lazy">
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE -->
+    <section class="section two-cols">
+      <div>
+        <h2>Tại sao chọn chúng tôi?</h2>
+        <p class="muted">Phương pháp hiện đại, giáo viên chuyên nghiệp, cam kết tiến bộ.</p>
+        <ul class="checklist">
+          <li>Giáo viên bản ngữ & chứng chỉ</li>
+          <li>Lộ trình cá nhân hóa</li>
+          <li>Học thử miễn phí</li>
+        </ul>
+      </div>
+      <div class="feature-media">
+        <img data-src="images/feature-1.jpg" alt="Phương pháp" class="card-img lazy">
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+      <h2>Phản hồi học viên</h2>
+      <div class="testimonials">
+        <blockquote class="testimonial">"Khóa học giúp mình tự tin giao tiếp sau 8 tuần." <cite>— Minh T.</cite></blockquote>
+        <blockquote class="testimonial">"Tăng 200+ TOEIC." <cite>— Lan H.</cite></blockquote>
+        <blockquote class="testimonial">"Buổi học tương tác cao, giáo viên rất hỗ trợ." <cite>— Tuấn K.</cite></blockquote>
+      </div>
+    </section>
+
+    <!-- LATEST NEWS -> site.js inject vào #latestNews -->
+    <section class="section" aria-labelledby="news-heading">
+      <h2 id="news-heading">Tin tức & Sự kiện</h2>
+      <div id="latestNews" class="news-grid" aria-live="polite"></div>
+      <div class="center"><a class="btn btn-outline" href="news.html">Xem tất cả tin tức</a></div>
+    </section>
+
+    <!-- QUICK REGISTER (KEEP IDs) -->
+    <section id="quick-register" class="section">
+      <div class="section-head">
+        <h2>Đăng ký thử / Nhận tư vấn</h2>
+        <p class="muted">Để lại thông tin, chúng tôi sẽ liên hệ tư vấn khóa học phù hợp.</p>
+      </div>
+
+      <div class="register-wrap">
+        <div class="register-info">
+          <h3>Tặng 1 buổi học thử</h3>
+          <p class="muted">Học thử trực tiếp hoặc online trước khi quyết định.</p>
+        </div>
+
+        <!-- KEEP these IDs for site.js -->
+        <form id="quickContactForm" class="card card-form" novalidate>
+          <input id="qc_name" name="name" type="text" placeholder="Họ và tên" required>
+          <input id="qc_phone" name="phone" type="tel" placeholder="Số điện thoại" required>
+          <input id="qc_email" name="email" type="email" placeholder="Email (nếu có)">
+          <select id="qc_course" name="course">
+            <option value="">Chọn khóa quan tâm</option>
+          </select>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Gửi đăng ký</button>
+            <button type="button" id="qc_clear" class="btn btn-ghost">Xóa</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <h2>Câu hỏi thường gặp</h2>
+      <div class="faq-grid">
+        <details><summary>Thời lượng khóa học?</summary><p>8-12 tuần tuỳ lộ trình.</p></details>
+        <details><summary>Có lớp online không?</summary><p>Có, hỗ trợ livestream & ghi lại.</p></details>
+        <details><summary>Chính sách học thử?</summary><p>Học thử 1 buổi miễn phí trước khi đóng phí.</p></details>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="section partners">
+      <h2>Đối tác & công nhận</h2>
+      <div class="partners-row">
+        <img data-src="images/partner-1.png" alt="Partner 1" class="partner-logo lazy">
+        <img data-src="images/partner-2.png" alt="Partner 2" class="partner-logo lazy">
+        <img data-src="images/partner-3.png" alt="Partner 3" class="partner-logo lazy">
+        <img data-src="images/partner-4.png" alt="Partner 4" class="partner-logo lazy">
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© 2025 Trung tâm Ngoại ngữ Center. All rights reserved.</p>
-      <div class="social">
-        <a href="#"><i class="fab fa-facebook"></i></a>
-        <a href="#"><i class="fab fa-youtube"></i></a>
-        <a href="#"><i class="fab fa-tiktok"></i></a>
+      <div class="footer-about">
+        <img src="images/logo-footer.png" alt="Logo footer" class="logo-sm">
+        <p class="muted">Địa chỉ: Số X, Phố Y — Liên hệ: 0123-456-789</p>
       </div>
+
+      <div class="footer-links">
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="courses.html">Khóa học</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+        </ul>
+      </div>
+
+      
+    </div>
+
+    <div class="footer-bottom">
+      <div>© <span id="yearNow">2025</span> Trung tâm Ngoại ngữ</div>
     </div>
   </footer>
 
-  <script>
-    // Menu mobile toggle
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-    toggle.addEventListener('click', () => nav.classList.toggle('show'));
-  </script>
+  <!-- SCRIPTS: site.js (existing) + ui.js (enhancements). ui.js is optional and safe. -->
+  <script src="site.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>

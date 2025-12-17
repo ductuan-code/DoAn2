@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chi tiết tin tức — Trung tâm Ngoại ngữ</title>
+  <meta name="description" content="Chi tiết bài viết, sự kiện và cập nhật từ Trung tâm Ngoại ngữ." />
+  <link rel="stylesheet" href="site.css">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo-horizontal.png" alt="Logo" class="logo">
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="courses.html" class="nav-link">Khóa học</a></li>
+          <li><a href="news.html" class="nav-link">Tin tức</a></li>
+          <li><a href="about.html" class="nav-link">Giới thiệu</a></li>
+          <li><a href="contact.html" class="nav-link">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn-primary" href="register.html">Đăng ký</a>
+        <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Breadcrumb -->
+  <section class="hero container" aria-labelledby="news-detail-hero">
+    <div class="hero-content">
+      <small class="eyebrow">Tin tức & Sự kiện</small>
+      <h1 id="news-detail-hero" class="hero-title">Bài viết</h1>
+      <p class="hero-sub">Chi tiết bài viết, thông tin sự kiện và hướng dẫn học tập.</p>
+    </div>
+
+    <div class="hero-media">
+      <img data-src="images/hero-news-detail.jpg" alt="Tin chi tiết" class="hero-img lazy">
+    </div>
+  </section>
+
+  <main class="container main-content" style="padding-bottom:2rem;">
+
+    <!-- Breadcrumb -->
+    <div class="section" style="padding-top:0.6rem;padding-bottom:0;">
+      <nav aria-label="Breadcrumb">
+        <ol style="display:flex;gap:8px;list-style:none;padding:0;margin:0;color:var(--muted);font-size:0.95rem">
+          <li><a href="index.html" class="muted">Trang chủ</a> ›</li>
+          <li><a href="news.html" class="muted">Tin tức</a> ›</li>
+          <li aria-current="page"><span id="crumbTitle" class="muted">Bài viết</span></li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Page layout -->
+    <div class="two-cols" style="gap:1.25rem;align-items:flex-start;">
+
+      <!-- LEFT: article -->
+      <article id="newsDetail" style="background:var(--card);border-radius:12px;padding:1rem;box-shadow:0 14px 30px rgba(2,6,23,0.06)">
+
+        <header style="margin-bottom:0.8rem;">
+          <h2 id="newsTitle" style="margin:0;">—</h2>
+          <div id="newsMeta" class="muted" style="margin-top:6px;">&nbsp;</div>
+        </header>
+
+        <figure style="margin:0 0 12px 0;border-radius:10px;overflow:hidden;">
+          <img data-src="images/news-detail-banner.jpg" alt="Banner bài viết" class="card-img lazy" style="width:100%;height:340px;object-fit:cover;">
+        </figure>
+
+        <section id="newsContent" class="muted" style="line-height:1.7;">
+          <!-- site.js sẽ chèn nội dung bài viết ở đây -->
+        </section>
+
+        <!-- Share / actions -->
+        <div style="margin-top:1rem;display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+          <a class="btn btn-outline" href="news.html">Quay lại danh sách</a>
+          <a class="btn btn-primary" id="shareBtn" href="#" onclick="(function(){try{navigator.share?navigator.share({title:document.getElementById('newsTitle').textContent,url:location.href}):alert('Chia sẻ: ' + location.href)}catch(e){alert('Không thể chia sẻ.');}})()">Chia sẻ</a>
+          <a class="btn btn-ghost" href="contact.html">Liên hệ</a>
+        </div>
+
+        <!-- Related posts -->
+        <section style="margin-top:1.6rem;">
+          <h3>Bài viết liên quan</h3>
+          <div class="featured-grid" style="margin-top:0.6rem;">
+            <article class="card">
+              <img data-src="images/related-news-1.jpg" alt="Related 1" class="card-img lazy" style="height:120px;object-fit:cover;">
+              <div style="padding:0.8rem">
+                <h4 class="small">Workshop: Speaking Tips</h4>
+                <a class="btn btn-sm" href="news-detail.html?id=N2">Xem</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <img data-src="images/related-news-2.jpg" alt="Related 2" class="card-img lazy" style="height:120px;object-fit:cover;">
+              <div style="padding:0.8rem">
+                <h4 class="small">Khai giảng lớp A1</h4>
+                <a class="btn btn-sm" href="news-detail.html?id=N1">Xem</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </article>
+
+      <!-- RIGHT: sidebar -->
+      <aside style="width:340px;min-width:220px;">
+
+        <div class="card" style="padding:1rem;margin-bottom:1rem;">
+          <h4 style="margin:0 0 .5rem 0">Bài viết nổi bật</h4>
+          <div style="display:flex;flex-direction:column;gap:0.6rem;">
+            <a href="news-detail.html?id=N2" style="display:flex;gap:0.6rem;align-items:center;text-decoration:none;color:inherit;">
+              <img data-src="images/news-1.jpg" alt="" width="72" height="56" class="thumb lazy" style="border-radius:6px;object-fit:cover">
+              <div>
+                <div style="font-weight:700">Workshop: Speaking Tips</div>
+                <div class="muted" style="font-size:0.9rem">10 Jun 2025</div>
+              </div>
+            </a>
+
+            <a href="news-detail.html?id=N1" style="display:flex;gap:0.6rem;align-items:center;text-decoration:none;color:inherit;">
+              <img data-src="images/news-2.jpg" alt="" width="72" height="56" class="thumb lazy" style="border-radius:6px;object-fit:cover">
+              <div>
+                <div style="font-weight:700">Khai giảng lớp A1</div>
+                <div class="muted" style="font-size:0.9rem">01 Jun 2025</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:1rem;margin-bottom:1rem;">
+          <h4 style="margin:0 0 .5rem 0">Theo dõi</h4>
+          <p class="muted" style="margin:0 0 .6rem 0">Đăng ký nhận bản tin để cập nhật bài mới và chương trình ưu đãi.</p>
+          <form id="subscribeForm" class="card-form" onsubmit="event.preventDefault(); alert('Cảm ơn! Chúng tôi sẽ gửi cập nhật cho bạn.'); this.reset();">
+            <input type="email" placeholder="Email của bạn" required style="width:100%;padding:0.65rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-bottom:0.6rem">
+            <button class="btn btn-primary" type="submit">Đăng ký nhận tin</button>
+          </form>
+        </div>
+
+        <div class="card" style="padding:0.8rem;">
+          <h4 style="margin:0 0 .5rem 0">Liên hệ nhanh</h4>
+          <p class="muted" style="margin:0 0 .4rem 0">Hotline: 0123-456-789</p>
+          <p class="muted" style="margin:0 0 .6rem 0">Email: info@center.com</p>
+          <a class="btn btn-outline" href="contact.html">Gửi câu hỏi</a>
+        </div>
+
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <img src="images/logo-footer.png" alt="Logo footer" class="logo-sm">
+        <p class="muted">Địa chỉ: Số X, Phố Y — Liên hệ: 0123-456-789</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="courses.html">Khóa học</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-gallery">
+        <h4>Hình ảnh</h4>
+        <div class="footer-thumbs" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:0.6rem;">
+          <img data-src="images/thumb-1.jpg" alt="" class="thumb lazy" width="72" height="56">
+          <img data-src="images/thumb-2.jpg" alt="" class="thumb lazy" width="72" height="56">
+          <img data-src="images/thumb-3.jpg" alt="" class="thumb lazy" width="72" height="56">
+          <img data-src="images/thumb-4.jpg" alt="" class="thumb lazy" width="72" height="56">
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© <span id="yearNow">2025</span> Trung tâm Ngoại ngữ</div>
+    </div>
+  </footer>
+
+  <!-- Scripts: site.js first, ui.js after -->
+  <script src="site.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

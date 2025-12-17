@@ -1,39 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đăng nhập quản trị - Trung tâm Ngoại ngữ</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đăng nhập — Trung tâm Ngoại ngữ</title>
+  <meta name="description" content="Đăng nhập vào hệ thống Trung tâm Ngoại ngữ (demo accounts available)." />
+
+  <!-- optional: global site styles (keeps auth page visually consistent with site) -->
+  <link rel="stylesheet" href="site.css">
+
+  <!-- auth-specific styles (your file) -->
+  <link rel="stylesheet" href="auth.css">
+
+  <link rel="icon" href="images/favicon.png" type="image/png">
 </head>
-<body class="login-body">
+<body>
 
-  <!-- ===== LOGIN CONTAINER ===== -->
-  <div class="login-container">
-    <div class="login-box">
-      <div class="login-logo">
-        🎓 <span>Ngoại ngữ Center</span>
+  <!-- Optional top small nav so user can go back to site (kept minimal for auth) -->
+  <div style="width:100%;padding:12px 18px;background:transparent">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+      <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+        <img src="images/logo-horizontal.png" alt="Logo" style="height:34px">
+        <span style="color:#0b1726;font-weight:700">Trung tâm Ngoại ngữ</span>
+      </a>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn btn-ghost" href="index.html" style="padding:6px 10px;border-radius:8px;">Về trang chủ</a>
       </div>
-      <h2>Đăng nhập quản trị</h2>
-
-      <form id="loginForm" class="login-form">
-        <div class="form-group">
-          <label for="username"><i class="fa fa-user"></i> Tên đăng nhập</label>
-          <input type="text" id="username" placeholder="Nhập tên đăng nhập..." required>
-        </div>
-
-        <div class="form-group">
-          <label for="password"><i class="fa fa-lock"></i> Mật khẩu</label>
-          <input type="password" id="password" placeholder="Nhập mật khẩu..." required>
-        </div>
-
-        <button type="submit" class="btn-main full">Đăng nhập</button>
-        <p id="loginError" class="error-msg"></p>
-      </form>
     </div>
   </div>
 
-  <script src="main.js"></script>
+  <!-- Auth Card -->
+  <div class="auth-wrap" role="main" aria-labelledby="auth-title">
+  <h2 id="auth-title">Đăng nhập</h2>
+  <p class="muted">Nhập email / username hoặc ID để đăng nhập</p>
+
+  <form id="loginForm" autocomplete="on" novalidate>
+    <label for="identifier">Email / Username</label>
+    <input id="identifier" name="identifier" type="text" placeholder="Ví dụ: admin hoặc admin@x.com" required />
+
+    <label for="password">Mật khẩu</label>
+    <input id="password" name="password" type="password" placeholder="123" required />
+
+    <div id="loginError" aria-live="polite" style="min-height:22px"></div>
+
+    <div class="auth-actions" style="margin-top:12px;">
+      <button class="btn" type="submit">Đăng nhập</button>
+      <button id="demoFill" type="button" class="btn small">Điền demo</button>
+    </div>
+  </form>
+
+  <!-- 🔥 Nút Đăng ký thêm mới -->
+  <div style="margin-top:16px;text-align:center;">
+    <span class="muted" style="font-size:0.9rem;">Chưa có tài khoản?</span><br>
+    <a href="register.html" class="btn btn-outline" style="margin-top:6px;">Tạo tài khoản</a>
+  </div>
+
+  <div class="auth-footer" style="margin-top:12px;">
+    Demo accounts: admin@x.com / 123 — teacher@x.com / 123 — student@x.com / 123
+  </div>
+</div>
+
+
+  <!-- Scripts: keep your login logic unchanged -->
+  <script src="login.js"></script>
+
+  <!-- ui.js enhancements (optional) — safe to include if you use it across site -->
+  <script>
+    // If you use ui.js globally, load it here (only if ui.js exists).
+    (function(){
+      try {
+        var s = document.createElement('script');
+        s.src = 'ui.js';
+        s.defer = true;
+        document.body.appendChild(s);
+      } catch(e){}
+    })();
+  </script>
+
 </body>
 </html>

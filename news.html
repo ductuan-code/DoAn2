@@ -1,67 +1,227 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tin tức & Sự kiện - Trung tâm Ngoại ngữ</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tin tức & Sự kiện — Trung tâm Ngoại ngữ</title>
+  <meta name="description" content="Cập nhật tin tức, sự kiện và bài viết hữu ích từ Trung tâm Ngoại ngữ." />
+  <link rel="stylesheet" href="site.css">
+  <link rel="icon" href="images/favicon.png" type="image/png">
 </head>
 <body>
-  <!-- ===== HEADER ===== -->
-  <header class="header">
+
+  <!-- Header -->
+  <header class="site-header">
     <div class="container header-inner">
-      <div class="logo">🎓 Ngoại ngữ Center</div>
-        <nav class="nav">
-            <a href="index.html">Trang chủ</a>
-            <a href="courses.html">Khóa học</a>
-            <a href="news.html" class="active">Tin tức</a>
-            <a href="contact.html">Liên hệ</a>
-        </nav>
-      <a href="login.html" class="btn-login">Đăng nhập</a>
-      <div class="menu-toggle"><i class="fa fa-bars"></i></div>
+      <a class="brand" href="index.html">
+        <img src="images/logo-horizontal.png" alt="Logo" class="logo">
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+          <li><a href="courses.html" class="nav-link">Khóa học</a></li>
+          <li><a href="news.html" class="nav-link active">Tin tức</a></li>
+          <li><a href="about.html" class="nav-link">Giới thiệu</a></li>
+          <li><a href="contact.html" class="nav-link">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn-primary" href="register.html">Đăng ký</a>
+        <button class="nav-toggle" aria-label="Mở menu" aria-expanded="false"></button>
+      </div>
     </div>
   </header>
 
-  <!-- ===== PAGE TITLE ===== -->
-  <section class="page-title container">
-    <h1>Tin tức & Sự kiện</h1>
-    <p>Cập nhật các tin tức, chương trình học và sự kiện mới nhất tại trung tâm.</p>
-  </section>
+  <!-- Hero -->
+  <section class="hero container" aria-labelledby="news-hero-title">
+    <div class="hero-content">
+      <small class="eyebrow">Tin tức & Sự kiện</small>
+      <h1 id="news-hero-title" class="hero-title">Cập nhật hoạt động & bài viết</h1>
+      <p class="hero-sub">Tin tức mới nhất, hội thảo, workshop và mẹo học tiếng hiệu quả.</p>
 
-  <!-- ===== SEARCH BAR ===== -->
-  <section class="search-filter container">
-    <input type="text" id="newsSearch" placeholder="🔍 Tìm tin tức theo tiêu đề hoặc nội dung...">
-  </section>
-
-  <!-- ===== NEWS LIST ===== -->
-  <section class="news container" id="newsList">
-    <!-- Các thẻ tin tức sẽ được render bằng JS -->
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© 2025 Trung tâm Ngoại ngữ Center. All rights reserved.</p>
-      <div class="social">
-        <a href="#"><i class="fab fa-facebook"></i></a>
-        <a href="#"><i class="fab fa-youtube"></i></a>
-        <a href="#"><i class="fab fa-tiktok"></i></a>
+      <div class="hero-ctas">
+        <a class="btn btn-outline" href="#search">Tìm bài</a>
+        <a class="btn btn-primary" href="register.html">Đăng ký học</a>
       </div>
+
+      <div class="hero-stats" aria-hidden="true" style="margin-top:1rem;">
+        <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Bài viết</div></div>
+        <div class="stat"><div class="stat-num">20</div><div class="stat-label">Sự kiện</div></div>
+        <div class="stat"><div class="stat-num">12K+</div><div class="stat-label">Học viên</div></div>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img data-src="images/hero-news.jpg" alt="Tin tức" class="hero-img lazy">
+    </div>
+  </section>
+
+  <main class="container main-content">
+
+    <!-- Search / Filter -->
+    <section id="search" class="section" aria-label="Tìm kiếm tin tức">
+      <div class="section-head">
+        <h2>Tìm bài viết</h2>
+        <p class="muted">Nhập từ khóa để tìm nội dung bạn quan tâm.</p>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:0.8rem;">
+        <input id="newsSearch" type="search" placeholder="Tìm theo tiêu đề hoặc nội dung..." style="flex:1;padding:0.7rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06)">
+        <select id="newsFilterDate" style="padding:0.65rem;border-radius:8px;border:1px solid rgba(15,23,42,0.06)">
+          <option value="">Tất cả thời gian</option>
+          <option value="30">Trong 30 ngày</option>
+          <option value="90">3 tháng</option>
+          <option value="365">1 năm</option>
+        </select>
+        <a class="btn btn-outline" id="clearNewsFilters" href="#">Xóa</a>
+      </div>
+    </section>
+
+    <!-- Articles list (site.js injects into #newsList) -->
+    <section class="section" aria-labelledby="news-list-heading">
+      <h2 id="news-list-heading">Bài viết mới nhất</h2>
+      <p class="muted">Tin tức, hướng dẫn và sự kiện của trung tâm.</p>
+
+      <!-- KEEP id="newsList" for site.js -->
+      <div id="newsList" class="news-grid" aria-live="polite" style="margin-top:0.8rem;">
+        <!-- site.js sẽ render list ở đây -->
+      </div>
+
+      <div class="center" style="margin-top:1rem;">
+        <!-- static pagination UI -->
+        <nav aria-label="Phân trang tin tức">
+          <button class="btn btn-ghost" disabled>«</button>
+          <button class="btn btn-ghost">1</button>
+          <button class="btn btn-ghost">2</button>
+          <button class="btn btn-ghost">3</button>
+          <button class="btn btn-ghost">»</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Highlights / Popular posts -->
+    <section class="section">
+      <div class="section-head">
+        <h3>Bài viết nổi bật</h3>
+        <p class="muted">Các bài được nhiều lượt xem và phản hồi tích cực.</p>
+      </div>
+
+      <div class="featured-grid" style="margin-top:0.6rem;">
+        <article class="card">
+          <img data-src="images/news-1.jpg" alt="Workshop" class="card-img lazy" style="height:140px;object-fit:cover;">
+          <div style="padding:0.9rem;">
+            <h4>Workshop: Speaking Tips</h4>
+            <p class="muted">Mẹo giúp tự tin khi nói trước đám đông.</p>
+            <div style="margin-top:8px;"><a class="btn btn-sm" href="news-detail.html?id=N2">Xem</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img data-src="images/news-2.jpg" alt="Khai giảng" class="card-img lazy" style="height:140px;object-fit:cover;">
+          <div style="padding:0.9rem;">
+            <h4>Khai giảng lớp A1</h4>
+            <p class="muted">Lịch khai giảng & ưu đãi học phí.</p>
+            <div style="margin-top:8px;"><a class="btn btn-sm" href="news-detail.html?id=N1">Xem</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img data-src="images/news-3.jpg" alt="Tips" class="card-img lazy" style="height:140px;object-fit:cover;">
+          <div style="padding:0.9rem;">
+            <h4>5 tips luyện nghe</h4>
+            <p class="muted">Phương pháp ngắn gọn, hiệu quả.</p>
+            <div style="margin-top:8px;"><a class="btn btn-sm" href="news-detail.html?id=N3">Xem</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA strip -->
+    <section class="section">
+      <div class="card" style="padding:1rem;display:flex;gap:1rem;align-items:center;">
+        <img src="images/cta-icon.png" alt="" style="width:76px;height:76px;object-fit:cover">
+        <div>
+          <h3 style="margin:0 0 6px">Muốn nhận bài mới?</h3>
+          <p class="muted" style="margin:0 0 8px">Đăng ký nhận bản tin — cập nhật nhanh những chương trình & ưu đãi.</p>
+          <a class="btn btn-primary" href="register.html">Đăng ký nhận tin</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-about">
+        <img src="images/logo-footer.png" alt="Logo footer" class="logo-sm">
+        <p class="muted">Địa chỉ: Số X, Phố Y — Liên hệ: 0123-456-789</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="courses.html">Khóa học</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+        </ul>
+      </div>
+
+      
+    </div>
+
+    <div class="footer-bottom">
+      <div>© <span id="yearNow">2025</span> Trung tâm Ngoại ngữ</div>
     </div>
   </footer>
 
-  <!-- ===== POPUP CHI TIẾT ===== -->
-  <div class="modal hidden" id="newsModal">
-    <div class="modal-content" id="newsModalContent">
-      <button class="close-btn" id="closeNewsModal"><i class="fa fa-times"></i></button>
-      <img id="modalImage" src="" alt="News image" style="width:100%;border-radius:8px;margin-bottom:10px;">
-      <h2 id="modalTitle"></h2>
-      <p class="modal-date" id="modalDate"></p>
-      <p id="modalBody"></p>
-    </div>
-  </div>
+  <!-- Scripts -->
+  <script src="site.js"></script>
+  <script src="ui.js"></script>
 
-  <script src="main.js"></script>
+  <!-- Optional: small page-level enhancement for client-side filtering (safe, no ID change) -->
+  <script>
+    (function(){
+      const search = document.getElementById('newsSearch');
+      const filterDate = document.getElementById('newsFilterDate');
+      const clearBtn = document.getElementById('clearNewsFilters');
+
+      if (!search || !filterDate) return;
+
+      // Basic client-side filter: just hides/shows card elements rendered by site.js
+      function applyFilter(){
+        const q = (search.value || '').trim().toLowerCase();
+        const days = parseInt(filterDate.value) || 0;
+        const cards = Array.from(document.querySelectorAll('#newsList .card'));
+        cards.forEach(card => {
+          const title = (card.querySelector('h3') && card.querySelector('h3').textContent) || '';
+          const excerpt = (card.querySelector('.muted') && card.querySelector('.muted').textContent) || '';
+          const meta = (card.querySelector('small') && card.querySelector('small').textContent) || '';
+          let visible = true;
+          if (q) {
+            visible = (title+excerpt).toLowerCase().includes(q);
+          }
+          if (visible && days > 0 && meta) {
+            // meta contains date string — attempt simple parse
+            const dt = new Date(meta);
+            if (!isNaN(dt)) {
+              const diffDays = (Date.now() - dt.getTime()) / (1000*60*60*24);
+              if (diffDays > days) visible = false;
+            }
+          }
+          card.style.display = visible ? '' : 'none';
+        });
+      }
+
+      search.addEventListener('input', applyFilter);
+      filterDate.addEventListener('change', applyFilter);
+      clearBtn.addEventListener('click', function(e){ e.preventDefault(); search.value=''; filterDate.value=''; applyFilter(); });
+      // run once after site.js renders (delay a touch)
+      setTimeout(applyFilter, 450);
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,81 @@
+/* auth.css - styles for login page (blue-yellow theme) */
+:root{
+  --bg: #f5f8fb;
+  --card: #ffffff;
+  --blue: #0b63d6;
+  --accent: #f6b800;
+  --muted: #6b7280;
+  --shadow: 0 8px 30px rgba(11,99,214,0.08);
+  --radius: 12px;
+  --text: #0b1726;
+  --input-bg: #f7f9fc;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #eef6ff 0%, var(--bg) 60%);
+  color:var(--text);
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+}
+
+/* container card */
+.auth-wrap{
+  width:100%;
+  max-width:480px;
+  background:var(--card);
+  padding:28px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid rgba(11,99,214,0.04);
+}
+
+/* header */
+.auth-wrap h2{
+  margin:0 0 6px;
+  color:var(--blue);
+  font-size:20px;
+  letter-spacing:0.1px;
+}
+.auth-wrap .muted{ color:var(--muted); font-size:13px; margin-bottom:12px; }
+
+/* form */
+form#loginForm{ display:block; }
+label{ display:block; font-size:13px; color:var(--muted); margin:10px 0 6px; }
+input[type="text"], input[type="password"], input[type="email"]{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(11,99,214,0.08);
+  background:var(--input-bg);
+  outline:none;
+  font-size:14px;
+  color:var(--text);
+  transition:box-shadow .15s, border-color .15s;
+}
+input:focus{ box-shadow:0 6px 18px rgba(11,99,214,0.06); border-color:var(--blue); }
+
+/* actions */
+.auth-actions{ display:flex; gap:8px; margin-top:14px; align-items:center; }
+.btn{ background:var(--blue); color:#fff; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:600; }
+.btn.small{ padding:6px 10px; font-size:13px; background:transparent; color:var(--blue); border:1px solid rgba(11,99,214,0.12); }
+.btn:active{ transform:translateY(1px); }
+
+/* error */
+#loginError{ margin-top:10px; color:#b00020; opacity:0; transition:opacity .25s; }
+
+/* footer */
+.auth-footer{ margin-top:12px; color:var(--muted); font-size:13px; }
+
+/* responsive */
+@media (max-width:520px){
+  .auth-wrap{ padding:18px; border-radius:10px; }
+  body{ padding:18px; }
+}

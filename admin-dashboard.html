@@ -1,285 +1,147 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Admin Dashboard - Trung tâm Ngoại ngữ</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
 
-  <link rel="stylesheet" href="admin.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="admin.css">
+
 </head>
 <body>
-  <header class="admin-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <div class="logo">🎓 Trung tâm Ngoại ngữ</div>
-        <div class="subtitle">Bảng điều khiển quản trị</div>
-      </div>
 
-      <div class="admin-actions">
-        <button id="goHome" class="btn small"><i class="fa fa-home"></i> Trang chủ</button>
-        <span class="admin-name"><i class="fa fa-user-shield"></i> Admin</span>
-        <button id="logoutBtn" class="btn danger"><i class="fa fa-right-from-bracket"></i> Đăng xuất</button>
-      </div>
+<header class="admin-header">
+    <div class="header-inner">
+        <h2>Quản lý trung tâm ngoại ngữ</h2>
+
+        <div class="admin-actions">
+            <button id="goHome" class="btn small">Trang chủ</button>
+            <button id="exportBackupBtn" class="btn small">Xuất dữ liệu</button>
+            <button id="importBackupBtn" class="btn small">Nhập dữ liệu</button>
+            <input type="file" id="importFileInput" accept="application/json" style="display:none;">
+            <button id="logoutBtn" class="btn danger">Đăng xuất</button>
+        </div>
     </div>
-  </header>
+</header>
 
-  <div class="admin-wrap container">
-    <aside class="sidebar">
-      <ul class="menu">
-        <li class="menu-item active" data-view="coursesView"><i class="fa fa-book-open"></i> Khóa học</li>
-        <li class="menu-item" data-view="studentsView"><i class="fa fa-user-graduate"></i> Học viên</li>
-        <li class="menu-item" data-view="teachersView"><i class="fa fa-chalkboard-teacher"></i> Giáo viên</li>
-        <!-- NEW: Schedule menu -->
-        <li class="menu-item" data-view="scheduleView"><i class="fa fa-calendar-days"></i> Lịch học</li>
-        <li class="menu-item" data-view="reportsView"><i class="fa fa-chart-simple"></i> Báo cáo</li>
-      </ul>
-    </aside>
 
-    <main class="main">
-      <!-- COURSES -->
-      <section id="coursesView" class="view">
-        <div class="view-header">
-          <h2>Quản lý Khóa học</h2>
-          <div>
-            <button id="addCourseBtn" class="btn"><i class="fa fa-plus"></i> Thêm Khóa học</button>
-          </div>
-        </div>
+<main class="admin-main">
 
-        <div class="table-wrap">
-          <table id="coursesTable" class="table">
-            <thead>
-              <tr>
-                <th>Tên khóa</th>
-                <th>Cấp độ</th>
-                <th>Giá (VNĐ)</th>
-                <th>Mô tả</th>
-                <th>Hành động</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
+    <div class="dashboard-grid">
 
-      <!-- STUDENTS -->
-      <section id="studentsView" class="view hidden">
-        <div class="view-header">
-          <h2>Quản lý Học viên</h2>
-          <div>
-            <button id="addStudentBtn" class="btn"><i class="fa fa-plus"></i> Thêm Học viên</button>
-          </div>
-        </div>
+        <aside class="admin-sidebar">
+            <button class="tab-btn active" data-tab="courses">Khóa học</button>
+            <button class="tab-btn" data-tab="students">Học viên</button>
+            <button class="tab-btn" data-tab="teachers">Giáo viên</button>
+            <button class="tab-btn" data-tab="schedules">Lịch học</button>
+            <button class="tab-btn" data-tab="stats">Thống kê</button>
+        </aside>
 
-        <div class="table-wrap">
-          <table id="studentsTable" class="table">
-            <thead>
-              <tr>
-                <th>Họ tên</th>
-                <th>Email</th>
-                <th>Điện thoại</th>
-                <th>Khóa học</th>
-                <th>Ngày đăng ký</th>
-                <th>Hành động</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+        <section class="admin-panel">
 
-          <p id="noStudents" class="muted">Chưa có học viên nào đăng ký.</p>
-        </div>
-      </section>
+            <!-- COURSES -->
+            <div class="tab-pane" data-tab="courses" style="display:block;">
+                <h3>Danh sách khóa học</h3>
+                <table id="coursesTable" class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Tên khóa</th>
+                            <th>Level</th>
+                            <th>Học phí</th>
+                            <th>Mô tả</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
 
-      <!-- TEACHERS -->
-      <section id="teachersView" class="view hidden">
-        <div class="view-header">
-          <h2>Quản lý Giáo viên</h2>
-          <div>
-            <button id="addTeacherBtn" class="btn"><i class="fa fa-plus"></i> Thêm Giáo viên</button>
-          </div>
-        </div>
+            <!-- STUDENTS -->
+            <div class="tab-pane" data-tab="students" style="display:none;">
+                <h3>Danh sách học viên</h3>
+                <table id="studentsTable" class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Họ tên</th>
+                            <th>Email</th>
+                            <th>SĐT</th>
+                            <th>Khóa học</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
 
-        <div class="table-wrap">
-          <table id="teachersTable" class="table">
-            <thead>
-              <tr>
-                <th>Họ tên</th>
-                <th>Môn dạy</th>
-                <th>Email</th>
-                <th>Điện thoại</th>
-                <th>Hành động</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
+            <!-- TEACHERS -->
+            <div class="tab-pane" data-tab="teachers" style="display:none;">
+                <h3>Danh sách giáo viên</h3>
+                <table id="teachersTable" class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Họ tên</th>
+                            <th>Môn dạy</th>
+                            <th>Email</th>
+                            <th>SĐT</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
 
-      <!-- SCHEDULES (NEW) -->
-      <section id="scheduleView" class="view hidden">
-        <div class="view-header">
-          <h2>Quản lý Lịch học</h2>
-          <div>
-            <button id="addScheduleBtn" class="btn"><i class="fa fa-plus"></i> Thêm Lịch học</button>
-          </div>
-        </div>
+            <!-- SCHEDULES -->
+            <div class="tab-pane" data-tab="schedules" style="display:none;">
+                <h3>Lịch học</h3>
+                <table id="schedulesTable" class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Khóa học</th>
+                            <th>Giáo viên</th>
+                            <th>Ngày</th>
+                            <th>Giờ</th>
+                            <th>Phòng</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <!-- STATS -->
+            <div class="tab-pane" data-tab="stats" style="display:none;">
+                <h3>Thống kê hệ thống</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>Tổng khóa học</h4>
+                        <p id="statCourses">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Tổng học viên</h4>
+                        <p id="statStudents">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Tổng giáo viên</h4>
+                        <p id="statTeachers">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Tổng lịch học</h4>
+                        <p id="statSchedules">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <div class="table-wrap">
-          <table id="schedulesTable" class="table">
-            <thead>
-              <tr>
-                <th>Tên khóa học</th>
-                <th>Giáo viên</th>
-                <th>Ngày học</th>
-                <th>Giờ học</th>
-                <th>Phòng học</th>
-                <th>Hành động</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-
-          <p id="noSchedules" class="muted">Chưa có lịch học nào.</p>
-        </div>
-      </section>
-
-      <!-- REPORTS -->
-      <section id="reportsView" class="view hidden">
-        <div class="view-header">
-          <h2>Báo cáo & Thống kê</h2>
-        </div>
-
-        <div class="cards-grid">
-          <div class="card">
-            <div class="card-title">Tổng số Khóa học</div>
-            <div id="totalCourses" class="card-number">0</div>
-          </div>
-          <div class="card">
-            <div class="card-title">Tổng số Học viên</div>
-            <div id="totalStudents" class="card-number">0</div>
-          </div>
-          <div class="card">
-            <div class="card-title">Tổng số Giáo viên</div>
-            <div id="totalTeachers" class="card-number">0</div>
-          </div>
-        </div>
-
-        <div class="report-section">
-          <h3>Danh sách nhanh</h3>
-          <div id="reportLists"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- ===== MODALS ===== -->
-  <!-- Course Modal -->
-  <div class="modal hidden" id="courseModal">
-    <div class="modal-content">
-      <button class="close-btn" id="closeCourseModal"><i class="fa fa-times"></i></button>
-      <h3 id="courseModalTitle">Thêm Khóa học</h3>
-      <form id="courseForm">
-        <label>Tên khóa</label>
-        <input type="text" id="courseName" required />
-        <label>Cấp độ</label>
-        <input type="text" id="courseLevel" required />
-        <label>Giá (VNĐ)</label>
-        <input type="number" id="coursePrice" required />
-        <label>Mô tả ngắn</label>
-        <textarea id="courseDesc" rows="3"></textarea>
-        <div class="modal-actions">
-          <button type="submit" class="btn"><i class="fa fa-save"></i> Lưu</button>
-          <button type="button" class="btn small" id="cancelCourse">Hủy</button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <!-- Student Modal -->
-  <div class="modal hidden" id="studentModal">
-    <div class="modal-content">
-      <button class="close-btn" id="closeStudentModal"><i class="fa fa-times"></i></button>
-      <h3 id="studentModalTitle">Thêm Học viên</h3>
-      <form id="studentForm">
-        <label>Họ tên</label>
-        <input type="text" id="studentName" required />
-        <label>Email</label>
-        <input type="email" id="studentEmail" required />
-        <label>Điện thoại</label>
-        <input type="text" id="studentPhone" required />
-        <label>Khóa học</label>
-        <select id="studentCourse"></select>
-        <div class="modal-actions">
-          <button type="submit" class="btn"><i class="fa fa-save"></i> Lưu</button>
-          <button type="button" class="btn small" id="cancelStudent">Hủy</button>
-        </div>
-      </form>
-    </div>
-  </div>
+</main>
 
-  <!-- Teacher Modal -->
-  <div class="modal hidden" id="teacherModal">
-    <div class="modal-content">
-      <button class="close-btn" id="closeTeacherModal"><i class="fa fa-times"></i></button>
-      <h3 id="teacherModalTitle">Thêm Giáo viên</h3>
-      <form id="teacherForm">
-        <label>Họ tên</label>
-        <input type="text" id="teacherName" required />
-        <label>Môn dạy</label>
-        <input type="text" id="teacherSubject" required />
-        <label>Email</label>
-        <input type="email" id="teacherEmail" />
-        <label>Điện thoại</label>
-        <input type="text" id="teacherPhone" />
-        <div class="modal-actions">
-          <button type="submit" class="btn"><i class="fa fa-save"></i> Lưu</button>
-          <button type="button" class="btn small" id="cancelTeacher">Hủy</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- Schedule Modal (NEW) -->
-  <div class="modal hidden" id="scheduleModal">
-    <div class="modal-content">
-      <button class="close-btn" id="closeScheduleModal"><i class="fa fa-times"></i></button>
-      <h3 id="scheduleModalTitle">Thêm Lịch học</h3>
-      <form id="scheduleForm">
-        <label>Khóa học</label>
-        <select id="scheduleCourse" required></select>
+<script src="admin.js"></script>
 
-        <label>Giáo viên</label>
-        <select id="scheduleTeacher" required></select>
-
-        <label>Ngày học</label>
-        <input type="date" id="scheduleDate" required />
-
-        <label>Giờ học</label>
-        <input type="time" id="scheduleTime" required />
-
-        <label>Phòng học</label>
-        <input type="text" id="scheduleRoom" placeholder="VD: P101" required />
-
-        <div class="modal-actions">
-          <button type="submit" class="btn"><i class="fa fa-save"></i> Lưu</button>
-          <button type="button" class="btn small" id="cancelSchedule">Hủy</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Confirm delete modal -->
-  <div class="modal hidden" id="confirmModal">
-    <div class="modal-content">
-      <h3>Xác nhận</h3>
-      <p id="confirmText">Bạn có chắc muốn xóa?</p>
-      <div class="modal-actions">
-        <button id="confirmYes" class="btn danger">Xóa</button>
-        <button id="confirmNo" class="btn small">Hủy</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="admin.js"></script>
 </body>
 </html>

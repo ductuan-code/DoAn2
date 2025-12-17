@@ -1,0 +1,63 @@
+/* dashboard.css - shared styles for student & teacher dashboards */
+:root{
+  --bg: #f6fafc;
+  --card: #ffffff;
+  --blue: #0b63d6;
+  --accent: #f6b800;
+  --muted: #6b7280;
+  --radius: 12px;
+  --shadow-sm: 0 6px 18px rgba(2,6,23,0.04);
+  --shadow: 0 10px 30px rgba(2,6,23,0.06);
+  --text: #07122a;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  color:var(--text);
+  background: linear-gradient(180deg,#f9fbff 0%,var(--bg) 60%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* container */
+.container{ max-width:1100px; margin:24px auto; padding:0 18px; }
+
+/* header */
+.admin-header{ background:transparent; padding:10px 0; }
+.header-inner{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.brand .logo{ font-weight:700; color:var(--blue); font-size:18px; }
+.brand .subtitle{ font-size:13px; color:var(--muted); }
+
+/* name + logout */
+.admin-name{ font-weight:600; margin-right:8px; }
+.btn.small{ padding:6px 10px; border-radius:8px; background:#fff; border:1px solid rgba(0,0,0,0.06); cursor:pointer; }
+
+/* main layout */
+.main{ margin-top:12px; display:block; }
+.grid{ display:grid; gap:16px; grid-template-columns: 1fr 2fr; align-items:start; }
+
+/* cards */
+.profile-card{ background:var(--card); padding:14px; border-radius:10px; box-shadow:var(--shadow-sm); border:1px solid rgba(11,99,214,0.03); }
+.profile-card h3{ margin:0 0 6px; color:var(--blue); font-size:16px; }
+.muted{ color:var(--muted); font-size:13px; }
+
+/* tables */
+table.table{ width:100%; border-collapse:collapse; margin-top:8px; background:var(--card); border-radius:8px; overflow:hidden; box-shadow:var(--shadow-sm); }
+table.table th, table.table td{ padding:10px 12px; border-bottom:1px solid rgba(11,99,214,0.04); text-align:left; font-size:14px; }
+table.table thead th{ background:linear-gradient(90deg,rgba(11,99,214,0.03),transparent); font-weight:600; color:var(--blue); }
+
+/* modal */
+.modal{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(2,6,23,0.5); z-index:9999; }
+.sheet{ width:92%; max-width:760px; background:var(--card); padding:18px; border-radius:10px; box-shadow:var(--shadow); }
+.hidden{ display:none; }
+
+/* helpers */
+.small-muted{ color:var(--muted); font-size:13px; }
+
+/* responsive */
+@media (max-width:900px){
+  .grid{ grid-template-columns: 1fr; }
+  .sheet{ width:96%; }
+}

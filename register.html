@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đăng ký khóa học — Trung tâm Ngoại ngữ</title>
+  <meta name="description" content="Đăng ký khóa học nhanh chóng. Đội ngũ tư vấn sẽ liên hệ hỗ trợ bạn." />
+  <link rel="stylesheet" href="site.css">
+  <link rel="icon" href="images/favicon.png" type="image/png">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo-horizontal.png" alt="Logo" class="logo">
+      </a>
+
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="courses.html">Khóa học</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+          <li><a href="about.html">Giới thiệu</a></li>
+          <li><a href="contact.html">Liên hệ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="login.html">Đăng nhập</a>
+        <a class="btn btn-primary" href="register.html">Đăng ký</a>
+        <button class="nav-toggle" aria-label="Menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container" aria-labelledby="register-hero">
+    <div class="hero-content">
+      <small class="eyebrow">Đăng ký học</small>
+      <h1 id="register-hero" class="hero-title">Đăng ký khóa học</h1>
+      <p class="hero-sub">Điền thông tin của bạn — chúng tôi sẽ liên hệ trong vòng 24 giờ.</p>
+    </div>
+
+    <div class="hero-media">
+      <img data-src="images/hero-register.jpg" alt="Đăng ký học" class="hero-img lazy">
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <main class="container main-content" style="padding-bottom:2rem;">
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Thông tin đăng ký</h2>
+        <p class="muted">Vui lòng điền đầy đủ để chúng tôi tư vấn đúng lộ trình phù hợp nhất.</p>
+      </div>
+
+      <div class="two-cols" style="gap:1.5rem;align-items:flex-start;">
+
+        <!-- FORM CARD -->
+        <div class="card" style="padding:1.2rem;">
+          <form id="registerForm" class="card-form">
+
+            <div>
+              <label for="regName">Họ và tên</label>
+              <input id="regName" type="text" required placeholder="Nguyễn Văn A">
+            </div>
+
+            <div>
+              <label for="regPhone">Số điện thoại</label>
+              <input id="regPhone" type="tel" required placeholder="0123 456 789">
+            </div>
+
+            <div>
+              <label for="regEmail">Email</label>
+              <input id="regEmail" type="email" required placeholder="example@gmail.com">
+            </div>
+
+            <div>
+              <label for="regCourse">Chọn khóa học</label>
+              <!-- site.js sẽ render danh sách khóa học -->
+              <select id="regCourse" required></select>
+            </div>
+
+            <div>
+              <label for="regMessage">Ghi chú</label>
+              <textarea id="regMessage" rows="4" placeholder="Yêu cầu, thời gian mong muốn, mức độ hiện tại..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Gửi đăng ký</button>
+          </form>
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside style="min-width:260px;">
+
+          <div class="card" style="padding:1rem;margin-bottom:1rem;">
+            <h3 style="margin-top:0">Lợi ích khi học tại trung tâm</h3>
+            <ul class="muted" style="padding-left:1rem;margin-top:0.6rem;line-height:1.6;">
+              <li>Lộ trình rõ ràng theo từng cấp độ.</li>
+              <li>Giáo viên có chứng chỉ quốc tế.</li>
+              <li>Học thử 1 buổi miễn phí.</li>
+              <li>Cam kết chất lượng đầu ra.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="padding:1rem;margin-bottom:1rem;">
+            <h3 style="margin-top:0">Hỗ trợ nhanh</h3>
+            <p class="muted">Nếu bạn gặp khó khăn khi đăng ký vui lòng liên hệ:</p>
+            <p class="muted">📞 0123-456-789</p>
+            <p class="muted">✉ info@center.com</p>
+            <a class="btn btn-outline" href="contact.html">Gửi câu hỏi</a>
+          </div>
+
+          <div class="card" style="padding:1rem;">
+            <h3 style="margin-top:0">Khóa học phổ biến</h3>
+            <div class="featured-grid" style="margin-top:0.6rem;">
+              <article class="card">
+                <img data-src="images/course-a1.jpg" alt="" class="card-img lazy" style="height:100px;object-fit:cover">
+                <div style="padding:0.8rem">
+                  <h4 class="small">Tiếng Anh A1</h4>
+                  <a class="btn btn-sm" href="course-detail.html?id=C1">Xem</a>
+                </div>
+              </article>
+
+              <article class="card">
+                <img data-src="images/course-b1.jpg" alt="" class="card-img lazy" style="height:100px;object-fit:cover">
+                <div style="padding:0.8rem">
+                  <h4 class="small">Tiếng Anh giao tiếp B1</h4>
+                  <a class="btn btn-sm" href="course-detail.html?id=C2">Xem</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+
+      <div class="footer-about">
+        <img src="images/logo-footer.png" alt="Logo" class="logo-sm">
+        <p class="muted">Địa chỉ: Số X, Phố Y — Liên hệ: 0123-456-789</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Liên kết</h4>
+        <ul>
+          <li><a href="courses.html">Khóa học</a></li>
+          <li><a href="news.html">Tin tức</a></li>
+          <li><a href="register.html">Đăng ký</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-gallery">
+        <h4>Hình ảnh</h4>
+        <div class="footer-thumbs">
+          <img data-src="images/thumb-1.jpg" class="thumb lazy" alt="">
+          <img data-src="images/thumb-2.jpg" class="thumb lazy" alt="">
+          <img data-src="images/thumb-3.jpg" class="thumb lazy" alt="">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="yearNow">2025</span> Trung tâm Ngoại ngữ</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="site.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
