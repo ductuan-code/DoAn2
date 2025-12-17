@@ -41,58 +41,75 @@
         <section class="admin-panel">
 
             <!-- COURSES -->
-            <div class="tab-pane" data-tab="courses" style="display:block;">
-                <h3>Danh sách khóa học</h3>
-                <table id="coursesTable" class="table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Tên khóa</th>
-                            <th>Level</th>
-                            <th>Học phí</th>
-                            <th>Mô tả</th>
-                            <th>Hành động</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
+<div class="tab-pane" data-tab="courses" style="display:block;">
+    <h3>Danh sách khóa học</h3>
+
+    <button id="addCourseBtn" class="btn small" style="margin-bottom:10px">
+        + Thêm khóa học
+    </button>
+
+    <table id="coursesTable" class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Tên khóa</th>
+                <th>Level</th>
+                <th>Học phí</th>
+                <th>Mô tả</th>
+                <th>Hành động</th>
+                    </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
 
             <!-- STUDENTS -->
-            <div class="tab-pane" data-tab="students" style="display:none;">
-                <h3>Danh sách học viên</h3>
-                <table id="studentsTable" class="table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Họ tên</th>
-                            <th>Email</th>
-                            <th>SĐT</th>
-                            <th>Khóa học</th>
-                            <th>Hành động</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
+<div class="tab-pane" data-tab="students" style="display:none;">
+    <h3>Danh sách học viên</h3>
+
+    <button id="addStudentBtn" class="btn small" style="margin-bottom:10px">
+        + Thêm học viên
+    </button>
+
+    <table id="studentsTable" class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>SDT</th>
+                <th>Khóa học</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
 
             <!-- TEACHERS -->
-            <div class="tab-pane" data-tab="teachers" style="display:none;">
-                <h3>Danh sách giáo viên</h3>
-                <table id="teachersTable" class="table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Họ tên</th>
-                            <th>Môn dạy</th>
-                            <th>Email</th>
-                            <th>SĐT</th>
-                            <th>Hành động</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
-            </div>
+<div class="tab-pane" data-tab="teachers" style="display:none;">
+    <h3>Danh sách giáo viên</h3>
+
+    <button id="addTeacherBtn" class="btn small" style="margin-bottom:10px">
+        + Thêm giáo viên
+    </button>
+
+    <table id="teachersTable" class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Họ tên</th>
+                <th>Môn dạy</th>
+                <th>Email</th>
+                <th>SDT</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
 
             <!-- SCHEDULES -->
             <div class="tab-pane" data-tab="schedules" style="display:none;">
